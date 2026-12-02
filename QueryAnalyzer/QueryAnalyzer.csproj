@@ -165,6 +165,11 @@
     <Compile Include="Historial.cs" />
     <Compile Include="IntelliSenseService.cs" />
     <Compile Include="MainWindow.xaml.cs" />
+    <Compile Include="MainWindow.VistaResultados.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PanelResultados.cs" />
+    <Compile Include="ResultadosTexto.cs" />
     <Compile Include="Models\QueryParameter.cs" />
     <Compile Include="NombreConjuntoDialog.xaml.cs">
       <DependentUpon>NombreConjuntoDialog.xaml</DependentUpon>

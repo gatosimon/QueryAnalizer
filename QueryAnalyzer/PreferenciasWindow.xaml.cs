@@ -147,6 +147,10 @@ namespace QueryAnalyzer
             chkMostrarNroFila.IsChecked        = _configOriginal.MostrarNumeroFila;
             cmbFormatoCopia.SelectedIndex      = string.Equals(_configOriginal.FormatoCopiaSeleccion, "Tsv",
                                                      StringComparison.OrdinalIgnoreCase) ? 1 : 0;
+            cmbDisposicionResultados.SelectedIndex =
+                string.Equals(_configOriginal.DisposicionResultados, "Horizontal", StringComparison.OrdinalIgnoreCase) ? 1
+                : string.Equals(_configOriginal.DisposicionResultados, "Vertical", StringComparison.OrdinalIgnoreCase) ? 2 : 0;
+            cmbVistaResultados.SelectedIndex   = _configOriginal.ResultadosEnTexto ? 1 : 0;
             txtMaxFilas.Text                   = _configOriginal.MaxFilasResultado.ToString();
             txtTimeoutSeg.Text                = _configOriginal.TimeoutConsultaSegundos.ToString();
 
@@ -329,6 +333,9 @@ namespace QueryAnalyzer
                 ResultadosEditables    = chkResultadosEditables.IsChecked == true,
                 MostrarNumeroFila       = chkMostrarNroFila.IsChecked == true,
                 FormatoCopiaSeleccion   = cmbFormatoCopia.SelectedIndex == 1 ? "Tsv" : "Json",
+                DisposicionResultados   = cmbDisposicionResultados.SelectedIndex == 1 ? "Horizontal"
+                                        : cmbDisposicionResultados.SelectedIndex == 2 ? "Vertical" : "Pestanas",
+                ResultadosEnTexto       = cmbVistaResultados.SelectedIndex == 1,
                 MaxFilasResultado      = maxFilas,
                 TimeoutConsultaSegundos = timeoutSeg,
             };

@@ -687,6 +687,11 @@ namespace QueryAnalyzer
                 if (tcConsultas.IsEnabled) CerrarPestana(_pestanaActual);
                 e.Handled = true;
             }
+            else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key == Key.O)
+            {
+                if (tcConsultas.IsEnabled) AbrirScriptConDialogo();
+                e.Handled = true;
+            }
         }
 
         protected override void OnActivated(EventArgs e)
@@ -875,6 +880,7 @@ namespace QueryAnalyzer
             btnCancelarQuery.IsEnabled = ejecutando;
             tcConsultas.IsEnabled = !ejecutando;
             btnNuevaPestana.IsEnabled = !ejecutando;
+            btnAbrirScript.IsEnabled = !ejecutando;
             progEjecucion.Visibility = ejecutando ? Visibility.Visible : Visibility.Collapsed;
             lblEjecutando.Visibility = ejecutando ? Visibility.Visible : Visibility.Collapsed;
         }
@@ -965,7 +971,9 @@ namespace QueryAnalyzer
 
             // 2. Eliminar líneas que empiezan con -- (ignorando espacios al inicio)
             var lineas = sql.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
-            var lineasLimpias = lineas.Where(linea => !linea.TrimStart().StartsWith("--"));
+            var lineasLimpias = lineas.Where(linea => !linea.TrimStart().StartsWith("--"))
+                // 3. Una línea con solo GO (separador de lotes de SSMS, no es SQL) separa sentencias igual que ';'
+                .Select(linea => Regex.IsMatch(linea, @"^\s*GO(\s+\d+)?\s*$", RegexOptions.IgnoreCase) ? ";" : linea);
 
             return string.Join("\r\n", lineasLimpias);
         }
@@ -1663,7 +1671,10 @@ namespace QueryAnalyzer
                             : truncado
                                 ? $"Resultado {i + 1} \u00b7 {dt.Rows.Count} filas truncadas \u00b7 {FormatoDuracion(elapsedMicroseconds)}"
                                 : $"{editMark}Resultado {i + 1} \u00b7 {dt.Rows.Count} filas \u00b7 {FormatoDuracion(elapsedMicroseconds)}";
-                        var tabItem = new TabItem { Header = tabHeader, Content = dataGrid };
+                        // Marcas para la vista en texto (ResultadosTexto)
+                        if (esNoQuery) dt.ExtendedProperties[ResultadosTexto.MarcaNoQuery] = true;
+                        if (truncado) dt.ExtendedProperties[ResultadosTexto.MarcaTruncado] = true;
+                        var tabItem = CrearBloqueResultado(tabHeader, dataGrid);
                         if (esEditable)
                             tabItem.Tag = new TabInfo { Table = dt, Sql = sqlIndividual, ConnStr = connStr, ColumnasClaveManual = columnasClaveManual };
                         tcResults.Items.Add(tabItem);
@@ -2830,6 +2841,8 @@ namespace QueryAnalyzer
 
         private void tcResults_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            // Los SelectionChanged de las grillas tambien suben hasta aca
+            if (ReferenceEquals(e.OriginalSource, tcResults)) SincronizarResultadosVisibles(false);
             ActualizarBarraGuardar();
         }
 
@@ -6191,6 +6204,8 @@ namespace QueryAnalyzer
                 // Si estaba desactivada al ejecutar, la columna no existe y recién
                 // aparece en la próxima consulta (igual que ResultadosEditables).
                 ActualizarColumnaNroFilas(cfg.MostrarNumeroFila);
+                AplicarDisposicionResultados();
+                AplicarVistaResultados(cfg.ResultadosEnTexto);
 
                 // Aplicar cambio de tema si es necesario
                 bool oscuroNuevo = cfg.TemaOscuro;
@@ -7266,7 +7281,14 @@ namespace QueryAnalyzer
 
             // Contador de resultados en la pestana "Resultados"
             ((System.Collections.Specialized.INotifyCollectionChanged)tcResults.Items).CollectionChanged +=
-                (s, e) => txtBadgeResultados.Text = tcResults.Items.Count.ToString();
+                (s, e) =>
+                {
+                    txtBadgeResultados.Text = tcResults.Items.Count.ToString();
+                    if (_vistaTexto) ProgramarTextoResultados();
+                    SincronizarResultadosVisibles(true);
+                };
+            InicializarVistaResultados();
+            InicializarAbrirScripts();
 
             ActualizarBadgeParametros();
             ActualizarEstadoConexion();

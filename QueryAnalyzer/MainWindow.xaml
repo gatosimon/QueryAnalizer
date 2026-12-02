@@ -520,6 +520,13 @@
 
                         <Rectangle Width="1" Height="20" Margin="12,0" Fill="{DynamicResource BrushBorder}"/>
 
+                        <Button x:Name="btnAbrirScript" Style="{StaticResource GhostButton}" Click="btnAbrirScript_Click"
+                                ToolTip="Abrir un archivo .sql o de texto con un script (Ctrl+O). También se puede arrastrar el archivo al editor.">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Style="{StaticResource Ic}" Data="{StaticResource IconFolder}"/>
+                                <TextBlock Text="Abrir script" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
                         <Button x:Name="btnGuardarConsulta" Style="{StaticResource GhostButton}" Click="btnGuardarConsulta_Click"
                                 ToolTip="Guardar el contenido actual del editor como consulta con título y descripción">
                             <StackPanel Orientation="Horizontal">
@@ -550,6 +557,7 @@
                                    Foreground="{DynamicResource BrushEditorFG}"
                                    VerticalScrollBarVisibility="Auto"
                                    HorizontalScrollBarVisibility="Auto"
+                                   AllowDrop="True"
                                    KeyUp="txtQuery_KeyUp"/>
 
                 <GridSplitter x:Name="splitResultados" Grid.Row="3" Height="5" HorizontalAlignment="Stretch"
@@ -597,6 +605,30 @@
                                         <TextBlock Text="Limpiar resultados" Margin="6,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
                                 </Button>
+                                <!-- Grilla / Texto (Resultados en texto, como SSMS) -->
+                                <Border DockPanel.Dock="Right" Margin="6,0,0,0" CornerRadius="8" Padding="1" Width="170"
+                                        VerticalAlignment="Center" TextElement.FontWeight="Normal"
+                                        Background="{DynamicResource BrushAltRowBG}"
+                                        BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1">
+                                    <UniformGrid Rows="1">
+                                        <RadioButton x:Name="rbVistaGrilla" Style="{StaticResource SegRadio}" GroupName="VistaResultados"
+                                                     IsChecked="True" Checked="VistaResultados_Checked"
+                                                     ToolTip="Ver los resultados en grillas">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Style="{StaticResource Ic}" Data="{StaticResource IconTable}"/>
+                                                <TextBlock Text="Grilla" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </RadioButton>
+                                        <RadioButton x:Name="rbVistaTexto" Style="{StaticResource SegRadio}" GroupName="VistaResultados"
+                                                     Checked="VistaResultados_Checked"
+                                                     ToolTip="Ver los resultados como texto de ancho fijo (como 'Resultados en texto' de SSMS)">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Style="{StaticResource Ic}" Data="{StaticResource IconText}"/>
+                                                <TextBlock Text="Texto" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </RadioButton>
+                                    </UniformGrid>
+                                </Border>
                                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center"
                                             TextElement.Foreground="{DynamicResource BrushFGMuted}">
                                     <TextBlock x:Name="txtColumnCount" Text="0"/>
@@ -607,10 +639,35 @@
                                 </StackPanel>
                             </DockPanel>
 
-                            <!-- Etiquetas de los resultados + grillas (se arman en code-behind) -->
-                            <TabControl x:Name="tcResults" Grid.Row="1" Grid.RowSpan="2" Margin="0,4,0,0"
-                                        Style="{StaticResource ChipTabControl}"
+                            <!-- Resultados: un bloque (titulo + grilla) por sentencia, todos a la vista,
+                                 uno al lado del otro o uno debajo del otro segun Preferencias (se arman en code-behind) -->
+                            <!-- Modo "uno por pestana": etiquetas para elegir el resultado (se arman en code-behind) -->
+                            <ScrollViewer x:Name="scrollPestanasResultados" Grid.Row="1" Margin="0,4,0,0" Padding="10,0,10,6"
+                                          HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
+                                          Focusable="False" Visibility="Collapsed">
+                                <StackPanel x:Name="panelPestanasResultados" Orientation="Horizontal"/>
+                            </ScrollViewer>
+
+                            <TabControl x:Name="tcResults" Grid.Row="2" Margin="0,4,0,0"
+                                        Style="{StaticResource ResultadosControl}"
                                         SelectionChanged="tcResults_SelectionChanged"/>
+
+                            <!-- Resultados en texto: se arma con los mismos resultados de tcResults -->
+                            <Border x:Name="bordeResultadosTexto" Grid.Row="1" Grid.RowSpan="2" Margin="10,4,10,6"
+                                    BorderThickness="1" BorderBrush="{DynamicResource BrushBorder}" Visibility="Collapsed">
+                                <avalon:TextEditor x:Name="txtResultadosTexto"
+                                                   IsReadOnly="True"
+                                                   Padding="6,4,0,0"
+                                                   FontFamily="Consolas"
+                                                   FontSize="12"
+                                                   FontWeight="Normal"
+                                                   ShowLineNumbers="False"
+                                                   WordWrap="False"
+                                                   Background="{DynamicResource BrushEditor}"
+                                                   Foreground="{DynamicResource BrushEditorFG}"
+                                                   VerticalScrollBarVisibility="Auto"
+                                                   HorizontalScrollBarVisibility="Auto"/>
+                            </Border>
 
                             <!-- Barra de guardado: visible solo cuando hay celdas editadas sin guardar -->
                             <Border x:Name="barGuardarCambios" Grid.Row="3"

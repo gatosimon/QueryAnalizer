@@ -57,3 +57,5 @@ c:\Users\ssnunez\source\repos\QueryAnalyzer\QueryAnalyzer\obj\Release\Ortografia
 c:\Users\ssnunez\source\repos\QueryAnalyzer\QueryAnalyzer\obj\Release\OrtografiaDatosWindow.g.cs
 C:\Users\ssnunez\source\repos\QueryAnalyzer\QueryAnalyzer\obj\Release\IncidenciasWindow.baml
 C:\Users\ssnunez\source\repos\QueryAnalyzer\QueryAnalyzer\obj\Release\IncidenciasWindow.g.cs
+c:\Users\ssnunez\source\repos\QueryAnalyzer\QueryAnalyzer\obj\Release\GeneratedInternalTypeHelper.g.cs
+c:\Users\ssnunez\source\repos\QueryAnalyzer\QueryAnalyzer\obj\Release\QueryAnalyzer_MarkupCompile.lref

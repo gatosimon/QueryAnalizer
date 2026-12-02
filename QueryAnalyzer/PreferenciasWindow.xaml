@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ui="http://schemas.modernwpf.com/2019"
         Title="Preferencias"
-        Width="700" Height="600"
+        Width="700" Height="680"
         MinWidth="620" MinHeight="480"
         WindowStartupLocation="CenterOwner"
         ResizeMode="CanResizeWithGrip"
@@ -33,6 +33,7 @@
 
             <!-- ── Tab: General ─────────────────────────────────────────── -->
             <TabItem Header="General" Style="{StaticResource BottomTab}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <Grid Margin="8,12,8,8">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -81,6 +82,25 @@
                                 </ComboBox>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,4,0,4"
+                                        ToolTip="Cómo se acomodan las grillas cuando una ejecución devuelve varios resultados. 'Uno por pestaña' muestra uno a la vez y se eligen con las etiquetas de arriba.">
+                                <TextBlock Text="Varios resultados:"
+                                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="cmbDisposicionResultados" Width="220">
+                                    <ComboBoxItem Content="Uno por pestaña"/>
+                                    <ComboBoxItem Content="Uno al lado del otro"/>
+                                    <ComboBoxItem Content="Uno debajo del otro"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,4"
+                                        ToolTip="Grilla: resultados editables y seleccionables. Texto: columnas de ancho fijo, como 'Resultados en texto' de SSMS. También se cambia desde la barra de Resultados.">
+                                <TextBlock Text="Mostrar los resultados en:"
+                                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="cmbVistaResultados" Width="160">
+                                    <ComboBoxItem Content="Grilla"/>
+                                    <ComboBoxItem Content="Texto"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,4"
                                         ToolTip="Límite de filas que se cargan en el grid. 0 = sin límite (riesgo de OOM en tablas grandes).">
                                 <TextBlock Text="Límite de filas en resultados:"
                                            VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -122,6 +142,7 @@
                         </StackPanel>
                     </GroupBox>
                 </Grid>
+                </ScrollViewer>
             </TabItem>
 
             <!-- ── Tab: Tema Claro ───────────────────────────────────────── -->

@@ -76,6 +76,19 @@ namespace QueryAnalyzer
         /// pega directo en Excel).
         /// </summary>
         public string FormatoCopiaSeleccion { get; set; } = "Json";
+
+        /// <summary>
+        /// Cómo se acomodan los resultados de una ejecución con varias sentencias:
+        /// "Pestanas" (uno a la vez, elegido con etiquetas; por defecto), "Horizontal" (uno al lado
+        /// del otro) o "Vertical" (uno debajo del otro, como SSMS).
+        /// </summary>
+        public string DisposicionResultados { get; set; } = "Pestanas";
+
+        /// <summary>
+        /// Muestra los resultados como texto de ancho fijo (Results to Text de SSMS) en lugar de grillas.
+        /// Se alterna también desde la barra de Resultados.
+        /// </summary>
+        public bool ResultadosEnTexto { get; set; } = false;
     }
 
     /// <summary>

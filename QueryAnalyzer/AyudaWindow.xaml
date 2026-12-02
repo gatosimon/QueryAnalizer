@@ -153,7 +153,7 @@
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Ejecutar Escalar: ejecuta y devuelve un único valor (útil para COUNT, MAX, etc.)."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Cancelar: interrumpe la consulta en curso. Si el servidor no responde a la cancelación (puede pasar con DB2), a los 5 segundos la consulta se abandona: la ventana queda libre y la conexión se cierra en segundo plano, aunque el servidor puede seguir procesándola un rato más."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Limpiar: borra el contenido del editor."/>
-                <TextBlock Style="{StaticResource Cuerpo}" Text="• Múltiples consultas: se pueden separar con punto y coma (;) o en líneas distintas; cada una genera una pestaña de resultados."/>
+                <TextBlock Style="{StaticResource Cuerpo}" Text="• Múltiples consultas: se separan con punto y coma (;) o con una línea que tenga solo GO (como en los scripts de SSMS); cada una genera su propio resultado."/>
 
                 <TextBlock Style="{StaticResource Subtitulo}" Text="Lotes de varias sentencias"/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Un lote de dos o más sentencias se ejecuta completo sobre UNA sola conexión, así que todo lo que dependa de la sesión funciona de una sentencia a la siguiente."/>
@@ -213,7 +213,7 @@
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Arrastrar el separador horizontal entre el editor y el panel inferior (Resultados, Parámetros, Mensajes) para cambiar el alto."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Para ocultarlo: botón de flecha en la esquina derecha de la tira de pestañas, o doble clic en el separador. Queda solo la tira de pestañas."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Para mostrarlo otra vez: el mismo botón, pulsar cualquier pestaña, o ejecutar una consulta (se abre solo para mostrar el resultado)."/>
-                <TextBlock Style="{StaticResource Cuerpo}" Text="• Cada consulta genera un resultado independiente; se eligen con las etiquetas que hay sobre la grilla (por ejemplo 'Resultado 1 · 60 filas · 11 ms')."/>
+                <TextBlock Style="{StaticResource Cuerpo}" Text="• Cada consulta genera un resultado independiente, con su título (por ejemplo 'Resultado 1 · 60 filas · 11 ms') y su grilla. Por defecto se ve uno por pestaña; también se pueden ver todos a la vez, uno al lado del otro o uno debajo del otro (ver 'Varios resultados y resultados en texto')."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• 'Limpiar resultados': cierra todos los resultados de la consulta activa."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• La pestaña 'Mensajes' del panel inferior registra tiempos de ejecución, errores y avisos; 'Limpiar mensajes' los borra."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Si una consulta devuelve 0 filas, la grilla igual muestra los encabezados de columna para confirmar que la consulta fue válida y ejecutada correctamente."/>
@@ -634,6 +634,29 @@
                 <TextBlock Style="{StaticResource Cuerpo}"    Text="• El botón 'Generar' también ofrece 'Solo la selección' cuando hay un rango marcado."/>
                 <TextBlock Style="{StaticResource Cuerpo}"    Text="• Las filas salen en el orden en que se ven en pantalla (respeta el orden aplicado) y las columnas en su orden visual. La columna Nº nunca se incluye."/>
                 <TextBlock Style="{StaticResource Nota}"      Text="Tip: seleccionar muchísimas celdas (por ejemplo una columna entera en decenas de miles de filas) puede tardar unos segundos."/>
+
+                <!-- ══ ABRIR SCRIPTS ═══════════════════════════════════════ -->
+                <TextBlock Style="{StaticResource Titulo}"    Text="Abrir scripts (.sql o de texto)"/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• Botón 'Abrir script' de la barra del editor, o Ctrl+O: elige uno o varios archivos .sql, .txt o de cualquier otra extensión que tenga texto."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• También se pueden arrastrar los archivos desde el Explorador de Windows y soltarlos sobre el editor."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• Cada archivo se abre en su propia pestaña de consulta, con el nombre del archivo como título (al pasar el mouse se ve la ruta completa). Si la pestaña activa está vacía, el primero se carga ahí."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• La codificación se detecta sola: UTF-8 (con o sin BOM), UTF-16 con BOM, o ANSI (Windows-1252), que es como guardan los scripts SSMS y el Bloc de notas viejo. Así los acentos y las eñes se ven bien."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• Al ejecutar, las líneas con solo GO separan las sentencias igual que el punto y coma, así que un script de SSMS corre tal cual."/>
+                <TextBlock Style="{StaticResource Nota}"      Text="Nota: un archivo binario (por ejemplo un .bak) no se abre. Uno de más de 20 MB pide confirmación antes de abrirse."/>
+
+                <!-- ══ VARIOS RESULTADOS Y RESULTADOS EN TEXTO ════════════════ -->
+                <TextBlock Style="{StaticResource Titulo}"    Text="Varios resultados y resultados en texto"/>
+                <TextBlock Style="{StaticResource Subtitulo}" Text="Disposición de las grillas"/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• Cómo se muestran los resultados de una ejecución con varias sentencias se elige en Preferencias → General → 'Varios resultados': 'Uno por pestaña' (por defecto), 'Uno al lado del otro' o 'Uno debajo del otro' (estos dos los muestran todos a la vez, como SSMS)."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• Uno por pestaña: se ve un resultado a la vez, a pantalla completa, y se elige con las etiquetas que hay arriba (por ejemplo 'Resultado 1 · 60 filas · 11 ms')."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• El espacio se reparte en partes iguales. Si son tantos que no entran, cada uno queda con un tamaño mínimo y aparece una barra para desplazarse por la lista."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• Uno debajo del otro: la rueda del mouse desplaza la grilla que está debajo del puntero y, cuando esa grilla llega al final, sigue con la lista de resultados."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• El resultado activo es el del borde de color (el último donde se hizo clic) o, en el modo por pestaña, el de la etiqueta marcada. Sobre él trabajan 'Guardar cambios', 'Generar' con selección y el SQL INSERT."/>
+                <TextBlock Style="{StaticResource Subtitulo}" Text="Resultados en texto"/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• El selector 'Grilla | Texto' de la barra de Resultados cambia a una vista de texto de ancho fijo, como 'Resultados en texto' de SSMS: encabezados, una línea de guiones, las filas y la cantidad al pie. La elección se recuerda; también está en Preferencias → General → 'Mostrar los resultados en'."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• Los números van alineados a la derecha, los nulos se ven como NULL y cada columna muestra hasta 256 caracteres. Los saltos de línea dentro de un valor se reemplazan por espacios para no desarmar las columnas."/>
+                <TextBlock Style="{StaticResource Cuerpo}"    Text="• El texto se puede seleccionar y copiar. Las sentencias que no devuelven filas (UPDATE, INSERT, DDL) muestran su mensaje."/>
+                <TextBlock Style="{StaticResource Nota}"      Text="Nota: en texto se muestran hasta 20000 filas por resultado; la grilla muestra todas. Para editar celdas o seleccionar rangos hay que volver a 'Grilla'. Exportar con 'Generar' funciona en las dos vistas."/>
 
                 <!-- ══ ACTUALIZACIONES ═════════════════════════════════════ -->
                 <TextBlock Style="{StaticResource Titulo}" Text="Actualizaciones"/>
