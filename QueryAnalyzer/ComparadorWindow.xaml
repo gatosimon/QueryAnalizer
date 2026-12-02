@@ -22,11 +22,18 @@
 
     <Grid Margin="12">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>  <!-- Selectores de conexión -->
+            <RowDefinition Height="590" MinHeight="300"/> <!-- Selectores + Opciones + Resumen -->
+            <RowDefinition Height="Auto"/>                  <!-- Splitter (alto de resultados) -->
+            <RowDefinition Height="*" MinHeight="80"/>      <!-- Resultados -->
+            <RowDefinition Height="Auto"/>                  <!-- Status -->
+        </Grid.RowDefinitions>
+
+        <!-- ══ PANEL SUPERIOR: selectores, opciones y resumen ═════════════════════ -->
+        <Grid Grid.Row="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>     <!-- Selectores de conexión -->
             <RowDefinition Height="Auto"/>  <!-- Opciones -->
             <RowDefinition Height="Auto"/>  <!-- Resumen post-comparación -->
-            <RowDefinition Height="*"/>     <!-- Resultados -->
-            <RowDefinition Height="Auto"/>  <!-- Status -->
         </Grid.RowDefinitions>
 
         <!-- ══ ROW 0: Selectores ══════════════════════════════════════════════════ -->
@@ -44,8 +51,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="11*"/>
+                        <RowDefinition Height="16*"/>
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="80"/>
@@ -67,7 +74,7 @@
                     <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,10,0,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <Grid Grid.Row="0" Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
@@ -81,7 +88,7 @@
                             <Button Grid.Column="2" Content="Ninguno" Margin="6,0,0,0"
                                     Click="btnNingunoA_Click"/>
                         </Grid>
-                        <ListBox x:Name="lstSchemasA" Grid.Row="1" Height="110"
+                        <ListBox x:Name="lstSchemasA" Grid.Row="1" MinHeight="40"
                                  SelectionMode="Extended"
                                  ToolTip="Clic para seleccionar. Ctrl+Clic para múltiple. Shift+Clic para rango."/>
                     </Grid>
@@ -89,7 +96,7 @@
                     <Grid Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,10,0,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <Grid Grid.Row="0" Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
@@ -105,7 +112,7 @@
                                     Click="btnNingunoObjetosA_Click"/>
                             <Button Grid.Column="3" Margin="6,0,0,0" Padding="8,2" Click="btnCargarObjetosA_Click" ToolTip="Cargar lista para los esquemas seleccionados"><Path Style="{StaticResource Ic}" Data="{StaticResource IconRefresh}"/></Button>
                         </Grid>
-                        <ListBox x:Name="lstObjetosA" Grid.Row="1" Height="160"
+                        <ListBox x:Name="lstObjetosA" Grid.Row="1" MinHeight="40"
                                  SelectionMode="Extended"
                                  ToolTip="Sin selección = comparar todos. [T]=Tabla  [V]=Vista. Ctrl+Clic para múltiple."/>
                     </Grid>
@@ -135,8 +142,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="11*"/>
+                        <RowDefinition Height="16*"/>
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="80"/>
@@ -158,7 +165,7 @@
                     <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,10,0,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <Grid Grid.Row="0" Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
@@ -172,7 +179,7 @@
                             <Button Grid.Column="2" Content="Ninguno" Margin="6,0,0,0"
                                     Click="btnNingunoB_Click"/>
                         </Grid>
-                        <ListBox x:Name="lstSchemasB" Grid.Row="1" Height="110"
+                        <ListBox x:Name="lstSchemasB" Grid.Row="1" MinHeight="40"
                                  SelectionMode="Extended"
                                  ToolTip="Clic para seleccionar. Ctrl+Clic para múltiple. Shift+Clic para rango."/>
                     </Grid>
@@ -180,7 +187,7 @@
                     <Grid Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,10,0,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
                         <Grid Grid.Row="0" Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
@@ -196,7 +203,7 @@
                                     Click="btnNingunoObjetosB_Click"/>
                             <Button Grid.Column="3" Margin="6,0,0,0" Padding="8,2" Click="btnCargarObjetosB_Click" ToolTip="Cargar lista para los esquemas seleccionados"><Path Style="{StaticResource Ic}" Data="{StaticResource IconRefresh}"/></Button>
                         </Grid>
-                        <ListBox x:Name="lstObjetosB" Grid.Row="1" Height="160"
+                        <ListBox x:Name="lstObjetosB" Grid.Row="1" MinHeight="40"
                                  SelectionMode="Extended"
                                  ToolTip="Sin selección = comparar todos. [T]=Tabla  [V]=Vista. Ctrl+Clic para múltiple."/>
                     </Grid>
@@ -255,15 +262,22 @@
                 </StackPanel>
             </Grid>
         </Border>
+        </Grid>
 
-        <!-- ══ ROW 3: Resultados ══════════════════════════════════════════════════ -->
-        <TreeView x:Name="tvResultados" Grid.Row="3"
+        <!-- ══ Splitter: arrastrar para subir o bajar los resultados ══════════════ -->
+        <GridSplitter Grid.Row="1" Height="6" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                      ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                      Background="{DynamicResource BrushSplitter}"
+                      ToolTip="Arrastrar para subir o bajar el panel de resultados"/>
+
+        <!-- ══ Resultados ══════════════════════════════════════════════════════════ -->
+        <TreeView x:Name="tvResultados" Grid.Row="2"
                   BorderThickness="1" BorderBrush="{DynamicResource BrushBorder}" Padding="6"
                   VirtualizingStackPanel.IsVirtualizing="True"
                   VirtualizingStackPanel.VirtualizationMode="Recycling"/>
 
-        <!-- ══ ROW 4: Status ══════════════════════════════════════════════════════ -->
-        <Grid Grid.Row="4" Margin="0,8,0,0">
+        <!-- ══ Status ═════════════════════════════════════════════════════════════ -->
+        <Grid Grid.Row="3" Margin="0,8,0,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="160"/>

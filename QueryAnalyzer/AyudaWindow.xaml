@@ -318,6 +318,7 @@
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Datos (opcional): conteo de filas por tabla para detectar diferencias de volumen."/>
                 <TextBlock Style="{StaticResource Subtitulo}" Text="Lectura de resultados"/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• Al terminar la comparación aparece un panel con 'A: [conexión/base]  vs  B: [conexión/base]' para no perder de vista cuál es cada lado."/>
+                <TextBlock Style="{StaticResource Cuerpo}" Text="• La barra entre las opciones y los resultados se arrastra hacia arriba o hacia abajo para darle más o menos alto al panel de resultados (las listas de esquemas y tablas se achican o se agrandan)."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• ✓ (texto normal): idéntico en ambas bases."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• (naranja): existe en ambas pero con diferencias de columnas, tipo o definición."/>
                 <TextBlock Style="{StaticResource Cuerpo}" Text="• → (azul): existe solo en la Base A — se muestra [nombre de la BD] al final del elemento."/>
