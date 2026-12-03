@@ -65,6 +65,10 @@ namespace QueryAnalyzer
             bool horizontal = string.Equals(modo, "Horizontal", StringComparison.OrdinalIgnoreCase);
             _modoPestanas = !vertical && !horizontal;   // "Pestanas" o un valor desconocido: el modo por defecto
 
+            // Reflejar el modo en el selector de la barra (sin disparar el guardado)
+            var rbModo = vertical ? rbDispVertical : horizontal ? rbDispHorizontal : rbDispPestanas;
+            if (rbModo.IsChecked != true) rbModo.IsChecked = true;
+
             // La plantilla de cada bloque mira este Tag para ocultar su título y su marco
             tcResults.Tag = _modoPestanas ? "Pestanas" : null;
             _panelResultados.Orientation = vertical ? Orientation.Vertical : Orientation.Horizontal;
@@ -74,6 +78,26 @@ namespace QueryAnalyzer
             _scrollResultados.VerticalScrollBarVisibility = vertical ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
             _scrollResultados.ScrollToHome();
             SincronizarResultadosVisibles(true);
+        }
+
+        /// <summary>Elección desde la barra de Resultados: se aplica ya y queda como la de la próxima vez.</summary>
+        private void DisposicionResultados_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_panelResultados == null) return;   // durante InitializeComponent / antes de armar la vista
+            string modo = (sender as RadioButton)?.Tag as string;
+            if (string.IsNullOrEmpty(modo)) return;
+            if (string.Equals(modo, _configApp.DisposicionResultados, StringComparison.OrdinalIgnoreCase)) return;
+
+            _configApp.DisposicionResultados = modo;
+            AplicarDisposicionResultados();
+
+            try
+            {
+                var cfg = ConfigManager.ObtenerConfiguracion();
+                cfg.DisposicionResultados = modo;
+                ConfigManager.GuardarConfiguracion(cfg);
+            }
+            catch { }
         }
 
         /// <summary>
@@ -191,6 +215,7 @@ namespace QueryAnalyzer
 
             tcResults.Visibility = texto ? Visibility.Collapsed : Visibility.Visible;
             bordeResultadosTexto.Visibility = texto ? Visibility.Visible : Visibility.Collapsed;
+            bordeDisposicion.Visibility = texto ? Visibility.Collapsed : Visibility.Visible;   // la disposición solo cuenta en grillas
             SincronizarResultadosVisibles(true);
 
             if (texto) ActualizarTextoResultados();

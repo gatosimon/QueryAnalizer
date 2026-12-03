@@ -629,6 +629,23 @@
                                         </RadioButton>
                                     </UniformGrid>
                                 </Border>
+                                <!-- Disposicion de varios resultados (solo en la vista de grillas) -->
+                                <Border x:Name="bordeDisposicion" DockPanel.Dock="Right" Margin="6,0,0,0" CornerRadius="8" Padding="1" Width="270"
+                                        VerticalAlignment="Center" TextElement.FontWeight="Normal"
+                                        Background="{DynamicResource BrushAltRowBG}"
+                                        BorderBrush="{DynamicResource BrushBorder}" BorderThickness="1">
+                                    <UniformGrid Rows="1">
+                                        <RadioButton x:Name="rbDispPestanas" Style="{StaticResource SegRadio}" GroupName="DisposicionResultados"
+                                                     Content="Pestañas" Tag="Pestanas" IsChecked="True" Checked="DisposicionResultados_Checked"
+                                                     ToolTip="Un resultado a la vez; se elige con las etiquetas de arriba"/>
+                                        <RadioButton x:Name="rbDispHorizontal" Style="{StaticResource SegRadio}" GroupName="DisposicionResultados"
+                                                     Content="Lado a lado" Tag="Horizontal" Checked="DisposicionResultados_Checked"
+                                                     ToolTip="Todos los resultados a la vista, uno al lado del otro"/>
+                                        <RadioButton x:Name="rbDispVertical" Style="{StaticResource SegRadio}" GroupName="DisposicionResultados"
+                                                     Content="Apilados" Tag="Vertical" Checked="DisposicionResultados_Checked"
+                                                     ToolTip="Todos los resultados a la vista, uno debajo del otro"/>
+                                    </UniformGrid>
+                                </Border>
                                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center"
                                             TextElement.Foreground="{DynamicResource BrushFGMuted}">
                                     <TextBlock x:Name="txtColumnCount" Text="0"/>

@@ -82,7 +82,7 @@
                                 </ComboBox>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,4,0,4"
-                                        ToolTip="Cómo se acomodan las grillas cuando una ejecución devuelve varios resultados. 'Uno por pestaña' muestra uno a la vez y se eligen con las etiquetas de arriba.">
+                                        ToolTip="Cómo se acomodan las grillas cuando una ejecución devuelve varios resultados. 'Uno por pestaña' muestra uno a la vez y se eligen con las etiquetas de arriba. También se cambia desde la barra de Resultados.">
                                 <TextBlock Text="Varios resultados:"
                                            VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <ComboBox x:Name="cmbDisposicionResultados" Width="220">
